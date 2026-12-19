@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Transaksi{% endblock %}{% block body %}
+<div class="bar"><div><h1>Histori transaksi</h1><p class="muted">Semua pembelian dari mesin, terbaru di atas.</p></div></div>
+<div class="stats"><div class="card"><span>Transaksi</span><b>{{ rows|length }}</b></div><div class="card"><span>Total penjualan</span><b>{{ total|rp }}</b></div><div class="card"><span>Terlaris</span><b>{{ top.product if top else '-' }}</b></div></div>
+<div class="card scroll"><table><tr><th>Waktu</th><th>Invoice</th><th>Produk</th><th>Total</th><th>Dibayar</th><th>Kembalian</th></tr>
+{% for r in rows %}<tr><td>{{ r.created }}</td><td class="muted">{{ r.invoice }}</td><td>{{ r.items }}</td><td>{{ r.total|rp }}</td><td>{{ r.paid|rp }}</td><td>{{ r.change_amt|rp }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Belum ada transaksi.</td></tr>{% endfor %}</table></div>
+{% endblock %}

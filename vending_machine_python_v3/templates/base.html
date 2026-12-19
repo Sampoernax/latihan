@@ -1,0 +1,10 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Mesin{% endblock %} · VENDIGO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><a class="logo" href="/">Vendigo</a><nav>
+<a href="/" {% if request.path=='/' %}aria-current="page"{% endif %}>Mesin</a>
+{% if session.admin %}<a href="/admin/products" {% if '/products' in request.path %}aria-current="page"{% endif %}>Produk</a><a href="/admin/balance" {% if '/balance' in request.path %}aria-current="page"{% endif %}>Saldo</a><a href="/admin/history" {% if '/history' in request.path %}aria-current="page"{% endif %}>Transaksi</a><a class="exit" href="/logout">EXIT</a>{% else %}<a href="/login">Admin</a>{% endif %}
+</nav></header><main>
+{% for cat,m in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}" role="alert">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>

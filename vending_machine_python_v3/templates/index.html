@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<div class="machine">
+  <section class="glass" aria-label="Etalase"><div class="shelf" id="shelf"></div></section>
+  <section class="panel" aria-label="Pembayaran">
+    <div class="lcd"><div class="lcd-item" id="lItem">Pilih produk di etalase</div><div class="lcd-amt" id="lAmt">Rp 0</div><div class="lcd-st" id="lSt">Masukkan uang</div></div>
+    <ul class="cart" id="cart" aria-label="Keranjang"></ul>
+    <div class="cash">{% for n in [2000,5000,10000,20000,50000] %}<button type="button" data-add="{{ n }}">+{{ '{:,}'.format(n).replace(',','.') }}</button>{% endfor %}</div>
+    <div class="keypad">{% for k in '123456789' %}<button type="button" data-k="{{ k }}">{{ k }}</button>{% endfor %}<button type="button" data-k="del" aria-label="Hapus angka" class="alt">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="000">000</button></div>
+    <div class="acts"><button type="button" class="ghost" id="cancel">Batal</button><button type="button" class="ghost" id="more">+ Produk lagi</button><button type="button" class="pay" id="pay" disabled>Bayar</button></div>
+  </section>
+  <section class="msgs" aria-live="polite"><div><h2>Pesan mesin</h2><div class="big" id="big">Selamat datang.</div></div><ul id="log"></ul>
+    <div class="tray"><span>Ambil di sini</span><div class="slot" id="tray"></div></div></section>
+</div>
+<script id="data" type="application/json">{{ products|tojson }}</script><script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

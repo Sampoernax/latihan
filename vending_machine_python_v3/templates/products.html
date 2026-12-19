@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Produk{% endblock %}{% block body %}
+<div class="bar"><div><h1>Kelola produk</h1><p class="muted">{{ rows|length }} slot terdaftar</p></div><a class="btn" href="/admin/products/new">Tambah produk</a></div>
+<div class="card scroll"><table><tr><th>Slot</th><th>Produk</th><th>Harga</th><th>Stok</th><th></th></tr>
+{% for p in rows %}<tr><td><b>{{ p.code }}</b></td><td>{{ p.emoji }} {{ p.name }}</td><td>{{ p.price|rp }}</td>
+<td>{{ p.stock }} {% if p.stock==0 %}<span class="tag bad">Habis</span>{% elif p.stock<=3 %}<span class="tag warn">Menipis</span>{% endif %}</td>
+<td class="r"><a class="btn sm ghost" href="/admin/products/{{ p.id }}">Edit</a>
+<form method="post" action="/admin/products/{{ p.id }}/delete" onsubmit="return confirm('Hapus {{ p.name }}?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn sm danger">Hapus</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Belum ada produk. Tambahkan produk pertama.</td></tr>{% endfor %}</table></div>
+{% endblock %}

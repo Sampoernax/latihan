@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Form produk{% endblock %}{% block body %}
+<form class="card narrow" method="post"><h1>{{ 'Edit produk' if editing else 'Tambah produk' }}</h1><input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="two"><label>Kode slot<input name="code" value="{{ p.code if p else '' }}" maxlength="4" placeholder="A1" required></label><label>Emoji<input name="emoji" value="{{ p.emoji if p else '📦' }}"></label></div>
+<label>Nama produk<input name="name" value="{{ p.name if p else '' }}" required></label>
+<div class="two"><label>Harga (Rp)<input type="number" min="0" name="price" value="{{ p.price if p else '' }}" required></label><label>Stok<input type="number" min="0" name="stock" value="{{ p.stock if p else '' }}" required></label></div>
+<div class="acts"><a class="btn ghost" href="/admin/products">Batal</a><button class="btn">Simpan</button></div></form>
+{% endblock %}

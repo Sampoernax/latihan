@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Login admin{% endblock %}{% block body %}
+<form class="card narrow" method="post"><h1>Login admin</h1><p class="muted">Kelola produk dan lihat histori transaksi.</p>
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>Username<input name="username" autocomplete="username" required autofocus></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn">Masuk</button><p class="muted small">ukik</p></form>
+{% endblock %}
